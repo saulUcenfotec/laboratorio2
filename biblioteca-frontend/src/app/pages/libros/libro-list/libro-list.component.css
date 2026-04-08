@@ -1,0 +1,49 @@
+.page {
+  padding: 1.5rem;
+}
+
+.search {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.search input {
+  flex: 1;
+  padding: 0.65rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px 0 0 4px;
+}
+
+.search button {
+  padding: 0.65rem 1rem;
+  border: none;
+  background: #1b4965;
+  color: white;
+  border-radius: 0 4px 4px 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ced4da;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.btn-secondary {
+  margin-left: 0.5rem;
+  background: #3f72af;
+  color: white;
+  padding: 0.35rem 0.6rem;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.error {
+  color: #ba1e1e;
+  margin-bottom: 1rem;
+}

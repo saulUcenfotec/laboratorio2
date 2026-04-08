@@ -1,0 +1,5 @@
+.app-shell {
+  padding: 1rem;
+  min-height: calc(100vh - 70px);
+  background: #f8f9fa;
+}

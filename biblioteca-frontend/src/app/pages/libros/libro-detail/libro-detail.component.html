@@ -1,0 +1,17 @@
+<section class="page">
+  <h2>Detalle del Libro</h2>
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div *ngIf="libro" class="detail-card">
+    <p><strong>Título:</strong> {{ libro.titulo }}</p>
+    <p><strong>Autor:</strong> {{ libro.autor }}</p>
+    <p><strong>Categoría:</strong> {{ libro.categoria }}</p>
+    <p><strong>ISBN:</strong> {{ libro.isbn }}</p>
+    <p><strong>Cantidad disponible:</strong> {{ libro.cantidadDisponible }}</p>
+    <p *ngIf="isAdmin"><strong>ID:</strong> {{ libro.id }}</p>
+    <div class="actions" *ngIf="isAdmin">
+      <a routerLink="/libros/{{ libro.id }}/editar" class="btn-secondary">Editar</a>
+      <button (click)="changeStock(1)">+</button>
+      <button (click)="changeStock(-1)">-</button>
+    </div>
+  </div>
+</section>

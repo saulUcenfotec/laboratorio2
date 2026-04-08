@@ -1,0 +1,20 @@
+<section class="page">
+  <h2>Nuevo Prestamo</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label *ngIf="isAdmin">Cedula del usuario</label>
+    <input *ngIf="isAdmin" type="text" formControlName="cedula" placeholder="0000000000" />
+    <div class="error" *ngIf="isAdmin && form.controls['cedula'].invalid && form.controls['cedula'].touched">La cedula debe tener 10 digitos numericos.</div>
+
+    <label>Libro</label>
+    <select formControlName="libroId">
+      <option value="">Seleccione un libro</option>
+      <option *ngFor="let libro of librosDisponibles" [value]="libro.id">
+        {{ libro.titulo }} ({{ libro.cantidadDisponible }} disponibles)
+      </option>
+    </select>
+    <div class="error" *ngIf="form.controls['libroId'].invalid && form.controls['libroId'].touched">Seleccione un libro.</div>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <button type="submit">Crear prestamo</button>
+  </form>
+</section>

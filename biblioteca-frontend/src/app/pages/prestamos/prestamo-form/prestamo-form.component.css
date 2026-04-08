@@ -1,0 +1,39 @@
+.page {
+  max-width: 520px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.65rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+button {
+  margin-top: 1.25rem;
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  background: #1b4965;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.error {
+  color: #ba1e1e;
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,28 @@
+<section class="page">
+  <h2>{{ isEdit ? 'Editar libro' : 'Nuevo libro' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Título</label>
+    <input formControlName="titulo" />
+    <div class="error" *ngIf="form.controls['titulo'].invalid && form.controls['titulo'].touched">Requerido.</div>
+
+    <label>Autor</label>
+    <input formControlName="autor" />
+    <div class="error" *ngIf="form.controls['autor'].invalid && form.controls['autor'].touched">Requerido.</div>
+
+    <label>ISBN</label>
+    <input formControlName="isbn" />
+    <div class="error" *ngIf="form.controls['isbn'].invalid && form.controls['isbn'].touched">ISBN de 13 dígitos requerido.</div>
+
+    <label>Cantidad disponible</label>
+    <input type="number" formControlName="cantidadDisponible" />
+    <div class="error" *ngIf="form.controls['cantidadDisponible'].invalid && form.controls['cantidadDisponible'].touched">Cantidad mínima 0.</div>
+
+    <label>Categoría</label>
+    <select formControlName="categoria">
+      <option *ngFor="let value of categorias" [value]="value">{{ value }}</option>
+    </select>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <button type="submit">{{ isEdit ? 'Actualizar' : 'Crear' }}</button>
+  </form>
+</section>

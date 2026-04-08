@@ -1,0 +1,33 @@
+<section class="page">
+  <h2>Libros</h2>
+  <form [formGroup]="searchForm" class="search" (ngSubmit)="buscar()">
+    <input placeholder="Buscar por título" formControlName="titulo" />
+    <button type="submit">Buscar</button>
+  </form>
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Categoría</th>
+        <th>ISBN</th>
+        <th>Disponible</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let libro of libros">
+        <td>{{ libro.titulo }}</td>
+        <td>{{ libro.autor }}</td>
+        <td>{{ libro.categoria }}</td>
+        <td>{{ libro.isbn }}</td>
+        <td>{{ libro.cantidadDisponible }}</td>
+        <td>
+          <button (click)="verDetalle(libro.id)">Ver</button>
+          <a *ngIf="isAdmin" routerLink="/libros/{{ libro.id }}/editar" class="btn-secondary">Editar</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

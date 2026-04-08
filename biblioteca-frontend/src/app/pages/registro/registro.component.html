@@ -1,0 +1,31 @@
+<section class="page">
+  <h2>Registro</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Nombre</label>
+    <input formControlName="nombre" />
+    <div class="error" *ngIf="form.controls['nombre'].invalid && form.controls['nombre'].touched">
+      El nombre es requerido.
+    </div>
+
+    <label>Cédula</label>
+    <input formControlName="cedula" />
+    <div class="error" *ngIf="form.controls['cedula'].invalid && form.controls['cedula'].touched">
+      La cédula debe tener 10 dígitos numéricos.
+    </div>
+
+    <label>Email</label>
+    <input formControlName="email" />
+    <div class="error" *ngIf="form.controls['email'].invalid && form.controls['email'].touched">
+      Ingrese un email válido.
+    </div>
+
+    <label>Contraseña</label>
+    <input type="password" formControlName="password" />
+    <div class="error" *ngIf="form.controls['password'].invalid && form.controls['password'].touched">
+      La contraseña debe tener al menos 6 caracteres.
+    </div>
+
+    <div class="message">{{ message }}</div>
+    <button type="submit">Registrar</button>
+  </form>
+</section>

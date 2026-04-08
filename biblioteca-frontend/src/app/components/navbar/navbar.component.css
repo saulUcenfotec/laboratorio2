@@ -1,0 +1,36 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #184e77;
+  color: white;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.links a,
+.links button {
+  margin-left: 1rem;
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.links button:hover,
+.links a:hover {
+  text-decoration: underline;
+}
+
+.btn-link {
+  font: inherit;
+}
+
+.welcome {
+  margin-left: 1rem;
+  font-weight: 500;
+}

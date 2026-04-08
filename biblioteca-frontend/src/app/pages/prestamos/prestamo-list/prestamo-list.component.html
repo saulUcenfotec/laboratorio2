@@ -1,0 +1,33 @@
+<section class="page">
+  <h2>Préstamos</h2>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="success">{{ success }}</div>
+
+  <table class="table" *ngIf="prestamos.length > 0">
+    <thead>
+      <tr>
+        <th>Libro</th>
+        <th *ngIf="isAdmin">Usuario</th>
+        <th>Fecha préstamo</th>
+        <th>Estado</th>
+        <th>Fecha devolución</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prestamo of prestamos">
+        <td>{{ prestamo.libro.titulo }}</td>
+        <td *ngIf="isAdmin">{{ prestamo.usuario.nombre }}</td>
+        <td>{{ prestamo.fechaPrestamo }}</td>
+        <td>{{ prestamo.estado }}</td>
+        <td>{{ prestamo.fechaDevolucion || '-' }}</td>
+        <td>
+          <button *ngIf="prestamo.estado === EstadoPrestamo.ACTIVO" (click)="devolver(prestamo.id)">Devolver</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="prestamos.length === 0 && !error">No hay préstamos para mostrar.</p>
+</section>

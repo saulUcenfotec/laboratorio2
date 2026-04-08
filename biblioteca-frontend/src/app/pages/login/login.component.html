@@ -1,0 +1,19 @@
+<section class="page">
+  <h2>Iniciar sesión</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Cédula</label>
+    <input formControlName="cedula" placeholder="0000000000" />
+    <div class="error" *ngIf="form.controls['cedula'].invalid && form.controls['cedula'].touched">
+      Cédula numérica de 10 dígitos requerida.
+    </div>
+
+    <label>Contraseña</label>
+    <input type="password" formControlName="password" />
+    <div class="error" *ngIf="form.controls['password'].invalid && form.controls['password'].touched">
+      Contraseña mínima de 6 caracteres.
+    </div>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <button type="submit">Ingresar</button>
+  </form>
+</section>
