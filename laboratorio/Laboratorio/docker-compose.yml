@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    container_name: biblioteca-db
+    environment:
+      POSTGRES_DB: bibliotecadb
+      POSTGRES_USER: ${DB_USER:-biblioteca_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-biblioteca_pass}
+    ports:
+      - "5434:5432"
+    volumes:
+      - biblioteca_data:/var/lib/postgresql/data
+
+volumes:
+  biblioteca_data:
